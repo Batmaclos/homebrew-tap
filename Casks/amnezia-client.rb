@@ -1,4 +1,3 @@
-
 cask "amnezia-client" do
   version "2.5.0"
   sha256 "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b"
