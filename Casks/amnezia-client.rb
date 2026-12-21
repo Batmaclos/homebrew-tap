@@ -1,8 +1,9 @@
-cask "amnezia-client" do
-  version "2.5.0"
-  sha256 "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b"
+cask "amneziavpn" do
+  version "5.1.1.10"
+  sha256 "fb68f3818ee32ceb8a8d83988cbbd86a063e55bb93fbbc81cc67cfb28be5d2bb"
 
   url "https://github.com/amnezia-vpn/amnezia-client/releases/download/#{version}/AmneziaVPN_#{version}_macos_x64.pkg"
+
   name "Amnezia VPN"
   desc "Open-source VPN client"
   homepage "https://amnezia.org/"
@@ -12,16 +13,27 @@ cask "amnezia-client" do
     strategy :github_latest
   end
 
-  depends_on arch: :arm64
   depends_on macos: :ventura
 
   pkg "AmneziaVPN_#{version}_macos_x64.pkg"
 
-  uninstall pkgutil: "org.amnezia.*"
-
-  zap trash: [
-    "~/Library/Application Support/Amnezia",
-    "~/Library/Preferences/org.amnezia.*",
-    "~/Library/Saved Application State/org.amnezia.*",
+  uninstall launchctl: [
+    "AmneziaVPN",
+    "AmneziaVPN-service",
+  ],
+  quit: [
+    "AmneziaVPN",
+    "com.yourcompany.AmneziaVPN",
+  ],
+  pkgutil: [
+    "org.amneziavpn.AmneziaVPN",
+    "org.amneziavpn.package",
   ]
+
+  zap delete: "/Library/LaunchDaemons/AmneziaVPN.plist",
+      trash: [
+        "~/Library/Caches/AmneziaVPN.ORG",
+        "~/Library/Preferences/AmneziaVPN.plist",
+        "~/Library/Preferences/org.amneziavpn.AmneziaVPN.plist",
+      ]
 end
